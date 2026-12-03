@@ -1,0 +1,5 @@
+# 放在现有 HTTPS 站点块内，与默认 handle 同级。
+redir /fog-harbor /fog-harbor/ 308
+handle_path /fog-harbor/* {
+	reverse_proxy 172.19.0.1:8080
+}

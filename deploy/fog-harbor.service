@@ -1,0 +1,18 @@
+[Unit]
+Description=Fog Harbor multiplayer game
+After=network.target docker.service
+
+[Service]
+Environment=FOG_HARBOR_ADDR=127.0.0.1:8080
+EnvironmentFile=-/etc/default/fog-harbor
+ExecStart=/opt/fog-harbor/fog-harbor -addr ${FOG_HARBOR_ADDR}
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target
